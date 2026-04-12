@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="theme-color" content="#1e40af">
+    <meta name="description" content="أنشئ كلمات سر قوية واحفظها بأمان">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icons/icon.svg">
+    <title>مولد كلمات المرور الآمن | PassGun</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f0f4ff 0%, #e9eefa 100%);
+            min-height: 100vh;
+            padding: 2rem 1.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .main-container {
+            max-width: 1300px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(2px);
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.1), 0 1px 2px rgba(0, 0, 0, 0.02);
+            padding: 1.8rem 2rem;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        h1 {
+            font-size: 1.9rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1e2b6e, #2a3f8f);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+        h1 i {
+            background: none;
+            color: #2a3f8f;
+            font-size: 2rem;
+        }
+        .sub {
+            color: #4a5568;
+            border-right: 4px solid #3b82f6;
+            padding-right: 14px;
+            margin-bottom: 1.8rem;
+            font-weight: 500;
+        }
+
+        .settings-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.8rem;
+            margin-bottom: 2rem;
+            background: #ffffffcc;
+            border-radius: 1.5rem;
+            padding: 1.2rem 1.5rem;
+        }
+        .length-control {
+            flex: 2;
+            min-width: 180px;
+        }
+        .options-group {
+            flex: 3;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+        }
+        .checkbox-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #f8fafd;
+            padding: 0.5rem 1rem;
+            border-radius: 40px;
+            transition: 0.1s;
+            border: 1px solid #e2e8f0;
+            cursor: pointer;
+        }
+        .checkbox-option input {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #2563eb;
+        }
+        .checkbox-option label {
+            font-weight: 600;
+            color: #1e293b;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .length-header {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #0f172a;
+        }
+        input[type="range"] {
+            width: 100%;
+            height: 5px;
+            -webkit-appearance: none;
+            background: #cbd5e1;
+            border-radius: 10px;
+            outline: none;
+        }
+        input[type="range"]:focus {
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #2563eb;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            border: 2px solid white;
+        }
+        .length-number {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 8px;
+        }
+        .length-number input {
+            width: 70px;
+            padding: 6px;
+            text-align: center;
+            border-radius: 30px;
+            border: 1px solid #cbd5e1;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+
+        .password-area {
+            background: #f1f5f9;
+            border-radius: 1.5rem;
+            padding: 0.8rem 1.2rem;
+            margin-bottom: 1.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            border: 1px solid #e2edff;
+        }
+        .password-field {
+            flex: 4;
+            background: white;
+            border-radius: 60px;
+            padding: 0.9rem 1.5rem;
+            font-size: 1.3rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            direction: ltr;
+            text-align: left;
+            border: 1px solid #cbdff2;
+            color: #0f172a;
+            overflow-x: auto;
+            white-space: nowrap;
+            font-family: 'Courier New', monospace;
+        }
+        .password-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            border: none;
+            background: white;
+            padding: 0.7rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid #dfe9f5;
+        }
+        .btn-primary {
+            background: #1e40af;
+            color: white;
+            border: none;
+            box-shadow: 0 4px 10px rgba(37,99,235,0.2);
+        }
+        .btn-primary:hover {
+            background: #1e3a8a;
+            transform: translateY(-2px);
+        }
+        .btn-outline {
+            background: white;
+            border: 1px solid #2563eb;
+            color: #2563eb;
+        }
+        .btn-outline:hover {
+            background: #eff6ff;
+        }
+        .btn-danger {
+            background: #fff0f0;
+            border-color: #e2b3b3;
+            color: #b91c1c;
+        }
+        .btn-danger:hover {
+            background: #fee2e2;
+        }
+
+        .saved-section {
+            margin-top: 2rem;
+        }
+        .saved-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+            border-bottom: 2px dashed #b9d0f0;
+            padding-bottom: 0.5rem;
+        }
+        .saved-header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1e293b;
+        }
+        .saved-list {
+            max-height: 320px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding-left: 5px;
+        }
+        .saved-item {
+            background: #ffffffd9;
+            border-radius: 1rem;
+            padding: 0.7rem 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            border: 1px solid #dce7f5;
+            transition: 0.1s;
+        }
+        .saved-pass {
+            font-family: monospace;
+            font-size: 1.1rem;
+            font-weight: 600;
+            direction: ltr;
+            text-align: left;
+            background: #f8fafc;
+            padding: 6px 12px;
+            border-radius: 40px;
+            flex: 3;
+            word-break: break-all;
+            white-space: pre-wrap;
+            letter-spacing: 0.3px;
+        }
+        .saved-meta {
+            font-size: 0.7rem;
+            color: #5a6e8a;
+            background: #ecf3fa;
+            padding: 4px 10px;
+            border-radius: 40px;
+        }
+        .saved-actions {
+            display: flex;
+            gap: 8px;
+        }
+        .icon-btn {
+            background: transparent;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            transition: 0.1s;
+            width: 36px;
+            height: 36px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .icon-btn.copy-btn {
+            color: #2c6e9e;
+        }
+        .icon-btn.copy-btn:hover {
+            background: #e0edff;
+        }
+        .icon-btn.delete-btn {
+            color: #c2410c;
+        }
+        .icon-btn.delete-btn:hover {
+            background: #ffe4e2;
+        }
+        .empty-message {
+            text-align: center;
+            padding: 2rem;
+            color: #64748b;
+            background: #f8fafd;
+            border-radius: 1rem;
+        }
+        .toast-msg {
+            position: fixed;
+            bottom: 25px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1e293b;
+            color: white;
+            padding: 10px 24px;
+            border-radius: 60px;
+            font-weight: 500;
+            z-index: 1000;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            transition: 0.2s;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+        .warning {
+            color: #dc2626;
+            font-size: 0.8rem;
+            margin-top: 8px;
+            font-weight: 500;
+        }
+        @media (max-width: 680px) {
+            .glass-card {
+                padding: 1.2rem;
+            }
+            .password-field {
+                font-size: 1rem;
+                white-space: normal;
+                word-break: break-all;
+            }
+            .btn span {
+                display: none;
+            }
+            .btn i {
+                margin: 0;
+            }
+            .btn {
+                padding: 0.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-container">
+        <div class="glass-card">
+            <h1>
+                <i class="fas fa-key"></i> 
+                مولد كلمات المرور الذكي
+            </h1>
+            <div class="sub">أنشئ كلمات سر قوية واحفظها بأمان 🔐</div>
+
+            <div class="settings-grid">
+                <div class="length-control">
+                    <div class="length-header">
+                        <span><i class="fas fa-arrows-alt-h"></i> طول كلمة المرور</span>
+                        <span id="lengthValueDisplay">12</span>
+                    </div>
+                    <input type="range" id="passwordLengthSlider" min="4" max="48" value="12" step="1">
+                    <div class="length-number">
+                        <span>الطول:</span>
+                        <input type="number" id="passwordLengthInput" min="4" max="48" value="12" step="1">
+                    </div>
+                </div>
+                <div class="options-group">
+                    <div class="checkbox-option">
+                        <input type="checkbox" id="includeUppercase" checked>
+                        <label><i class="fas fa-font"></i> أحرف كبيرة (A-Z)</label>
+                    </div>
+                    <div class="checkbox-option">
+                        <input type="checkbox" id="includeLowercase" checked>
+                        <label><i class="fas fa-font"></i> أحرف صغيرة (a-z)</label>
+                    </div>
+                    <div class="checkbox-option">
+                        <input type="checkbox" id="includeNumbers" checked>
+                        <label><i class="fas fa-hashtag"></i> أرقام (0-9)</label>
+                    </div>
+                    <div class="checkbox-option">
+                        <input type="checkbox" id="includeSymbols" checked>
+                        <label><i class="fas fa-star-of-life"></i> رموز (!@#$%...)</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="password-area">
+                <div class="password-field" id="generatedPasswordDisplay">ضعف&قوة#1</div>
+                <div class="password-actions">
+                    <button class="btn btn-primary" id="generateBtn"><i class="fas fa-sync-alt"></i> <span>توليد جديدة</span></button>
+                    <button class="btn btn-outline" id="copyPasswordBtn"><i class="fas fa-copy"></i> <span>نسخ</span></button>
+                    <button class="btn btn-outline" id="savePasswordBtn"><i class="fas fa-save"></i> <span>حفظ</span></button>
+                </div>
+            </div>
+            <div id="generationWarning" class="warning" style="display: none;">⚠️ يرجى اختيار نوع واحد على الأقل (أحرف/أرقام/رموز) لتوليد كلمة مرور</div>
+
+            <div class="saved-section">
+                <div class="saved-header">
+                    <h2><i class="fas fa-archive"></i> كلمات المرور المحفوظة</h2>
+                    <button class="btn btn-danger" id="clearAllSavedBtn" style="padding: 0.4rem 1rem;"><i class="fas fa-trash-alt"></i> مسح الكل</button>
+                </div>
+                <div id="savedPasswordsList" class="saved-list">
+                    <div class="empty-message">📭 لا توجد كلمات مرور محفوظة، قم بحفظ كلمة مرور جديدة.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="./dist/main.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/dist/sw.js')
+                    .then(reg => console.log('SW registered:', reg.scope))
+                    .catch(err => console.log('SW registration failed:', err));
+            });
+        }
+    </script>
+</body>
+</html>

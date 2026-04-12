@@ -1,0 +1,21 @@
+{
+  "name": "مولد كلمات المرور الآمن - PassGun",
+  "short_name": "PassGun",
+  "description": "أنشئ كلمات سر قوية واحفظها بأمان",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f0f4ff",
+  "theme_color": "#1e40af",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "categories": ["utilities", "security"],
+  "lang": "ar",
+  "dir": "rtl"
+}

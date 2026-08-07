@@ -348,6 +348,108 @@
             margin-top: 8px;
             font-weight: 500;
         }
+
+        .header-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .btn-ghost {
+            background: transparent;
+            border: 1px solid #c7d7ec;
+            color: #33466b;
+            padding: 0.4rem 1rem;
+            font-size: 0.85rem;
+        }
+        .btn-ghost:hover {
+            background: #eef4fb;
+        }
+
+        .lock-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 1.5rem;
+        }
+        .lock-overlay.hidden {
+            display: none;
+        }
+        .lock-card {
+            background: white;
+            border-radius: 1.8rem;
+            padding: 2.2rem 2rem;
+            max-width: 430px;
+            width: 100%;
+            box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.35);
+            text-align: center;
+            animation: lock-in 0.25s ease;
+        }
+        @keyframes lock-in {
+            from { opacity: 0; transform: translateY(14px) scale(0.98); }
+            to { opacity: 1; transform: none; }
+        }
+        .lock-card .lock-icon {
+            font-size: 2.6rem;
+            color: #1e40af;
+            margin-bottom: 0.6rem;
+        }
+        .lock-card h2 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #0f172a;
+            margin-bottom: 0.4rem;
+        }
+        .lock-card p {
+            color: #64748b;
+            font-size: 0.9rem;
+            margin-bottom: 1.2rem;
+            line-height: 1.8;
+        }
+        .lock-field {
+            width: 100%;
+            padding: 0.8rem 1.1rem;
+            border-radius: 50px;
+            border: 1.5px solid #cbd5e1;
+            font-size: 1rem;
+            margin-bottom: 0.8rem;
+            text-align: center;
+            direction: ltr;
+            letter-spacing: 1px;
+            transition: border-color 0.15s, box-shadow 0.15s;
+            font-family: 'Courier New', monospace;
+            color: #0f172a;
+            background: #f8fafc;
+        }
+        .lock-field:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+            background: white;
+        }
+        .lock-error {
+            color: #dc2626;
+            font-size: 0.85rem;
+            min-height: 1.2em;
+            margin: 0.2rem 0 0.8rem;
+            font-weight: 600;
+        }
+        .lock-btn {
+            width: 100%;
+            justify-content: center;
+            padding: 0.85rem;
+            font-size: 1rem;
+        }
+        .lock-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
         @media (max-width: 680px) {
             .glass-card {
                 padding: 1.2rem;
@@ -423,11 +525,36 @@
             <div class="saved-section">
                 <div class="saved-header">
                     <h2><i class="fas fa-archive"></i> كلمات المرور المحفوظة</h2>
-                    <button class="btn btn-danger" id="clearAllSavedBtn" style="padding: 0.4rem 1rem;"><i class="fas fa-trash-alt"></i> مسح الكل</button>
+                    <div class="header-actions">
+                        <button class="btn btn-ghost" id="changeMasterPasswordBtn"><i class="fas fa-key"></i> <span>تغيير كلمة المرور</span></button>
+                        <button class="btn btn-outline" id="lockBtn"><i class="fas fa-lock"></i> <span>قفل</span></button>
+                        <button class="btn btn-danger" id="clearAllSavedBtn"><i class="fas fa-trash-alt"></i> <span>مسح الكل</span></button>
+                    </div>
                 </div>
                 <div id="savedPasswordsList" class="saved-list">
                     <div class="empty-message">📭 لا توجد كلمات مرور محفوظة، قم بحفظ كلمة مرور جديدة.</div>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="lockOverlay" class="lock-overlay hidden">
+        <div class="lock-card">
+            <div class="lock-icon"><i class="fas fa-shield-halved"></i></div>
+            <div id="setupSection">
+                <h2>إنشاء كلمة المرور الرئيسية</h2>
+                <p>سيتم تشفير جميع كلمات المرور المحفوظة محلياً باستخدام Web Crypto API (AES-GCM). لا يمكن استعادتها أبداً بدون كلمة المرور الرئيسية.</p>
+                <input type="password" id="setupPassword" class="lock-field" placeholder="كلمة المرور الرئيسية (8 أحرف على الأقل)" autocomplete="new-password">
+                <input type="password" id="setupConfirm" class="lock-field" placeholder="تأكيد كلمة المرور" autocomplete="new-password">
+                <div id="setupError" class="lock-error"></div>
+                <button class="btn btn-primary lock-btn" id="setupBtn"><i class="fas fa-shield-halved"></i> تفعيل الحماية</button>
+            </div>
+            <div id="unlockSection" style="display: none;">
+                <h2>الخزنة مقفلة 🔒</h2>
+                <p>أدخل كلمة المرور الرئيسية لفتح كلمات المرور المحفوظة. تُحفظ البيانات مشفرة ولا تُفتح إلا داخل هذه الجلسة.</p>
+                <input type="password" id="unlockPassword" class="lock-field" placeholder="كلمة المرور الرئيسية" autocomplete="current-password">
+                <div id="unlockError" class="lock-error"></div>
+                <button class="btn btn-primary lock-btn" id="unlockBtn"><i class="fas fa-unlock"></i> فتح الخزنة</button>
             </div>
         </div>
     </div>

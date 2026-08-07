@@ -6,6 +6,7 @@ const ASSETS_TO_CACHE = [
     '/dist/types.js',
     '/dist/generator.js',
     '/dist/storage.js',
+    '/dist/crypto.js',
     '/dist/ui.js',
     'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css',
     'https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap'

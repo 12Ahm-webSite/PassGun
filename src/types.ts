@@ -41,7 +41,19 @@ export const DEFAULT_OPTIONS: PasswordOptions = {
     includeSymbols: true
 } as const;
 
+export interface EncryptedVault {
+    version: number;
+    iterations: number;
+    salt: string;
+    iv: string;
+    data: string;
+}
+
 export const STORAGE_KEY = "passgun_saved_passwords";
+
+export const VAULT_KEY = "passgun_vault";
+
+export const MASTER_PASSWORD_MIN_LENGTH = 8;
 
 export const MIN_PASSWORD_LENGTH = 4;
 export const MAX_PASSWORD_LENGTH = 48;

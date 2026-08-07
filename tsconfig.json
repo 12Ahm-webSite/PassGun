@@ -13,6 +13,6 @@
     "sourceMap": true,
     "lib": ["ES2020", "DOM"]
   },
-  "include": ["src/main.ts", "src/types.ts", "src/generator.ts", "src/storage.ts", "src/ui.ts"],
+  "include": ["src/main.ts", "src/types.ts", "src/generator.ts", "src/storage.ts", "src/ui.ts", "src/crypto.ts"],
   "exclude": ["node_modules", "dist", "src/**/*.test.ts", "src/sw.ts"]
 }

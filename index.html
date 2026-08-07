@@ -561,9 +561,10 @@
 
     <script type="module" src="./dist/main.js"></script>
     <script>
-        if ('serviceWorker' in navigator) {
+        if ('serviceWorker' in navigator && location.protocol === 'https:') {
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('/dist/sw.js')
+                const swUrl = new URL('./dist/sw.js', window.location.href);
+                navigator.serviceWorker.register(swUrl.href, { scope: './' })
                     .then(reg => console.log('SW registered:', reg.scope))
                     .catch(err => console.log('SW registration failed:', err));
             });
